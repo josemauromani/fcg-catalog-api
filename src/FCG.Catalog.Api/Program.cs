@@ -76,7 +76,8 @@ try
 
     builder.Services.AddMassTransit(bus =>
     {
-        bus.SetKebabCaseEndpointNameFormatter();
+        bus.SetEndpointNameFormatter(
+            new KebabCaseEndpointNameFormatter(rabbitSettings.EndpointPrefix, includeNamespace: false));
         bus.AddConsumer<PaymentProcessedEventConsumer>();
 
         bus.UsingRabbitMq((context, cfg) =>
