@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/logs/
+.git/
+.vs/
+.config/
+k8s/
+tests/
+Dockerfile
